@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Car Wallet</title>
+  <meta name="description" content="Privacy Policy for the Car Wallet app for iPhone and iPad." />
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #0b0d0f;
+      --card: #15181c;
+      --text: #f2f4f7;
+      --muted: #9aa3ad;
+      --accent: #2ec4ff;
+      --line: rgba(255,255,255,0.08);
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f6f7f9;
+        --card: #ffffff;
+        --text: #121417;
+        --muted: #5c6670;
+        --line: rgba(0,0,0,0.08);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 40px 20px 72px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 28px 24px;
+    }
+    h1 { font-size: 1.85rem; margin: 0 0 8px; letter-spacing: -0.02em; }
+    .meta { color: var(--muted); margin-bottom: 28px; font-size: 0.95rem; }
+    h2 { font-size: 1.15rem; margin: 28px 0 10px; }
+    h3 { font-size: 1.02rem; margin: 18px 0 8px; }
+    p, li { color: var(--text); }
+    ul { padding-left: 1.2rem; }
+    li { margin: 6px 0; }
+    a { color: var(--accent); }
+    .nav { margin-bottom: 18px; font-size: 0.95rem; }
+    .nav a { text-decoration: none; margin-right: 14px; }
+    .box { border: 1px solid var(--line); border-radius: 12px; padding: 4px 16px; margin: 12px 0; }
+    .btn { display: inline-block; font-weight: 600; margin: 4px 0 12px; }
+    code { overflow-wrap: anywhere; font-size: 0.9em; }
+    .foot { color: var(--muted); font-size: 0.85rem; margin-top: 32px; }
+  </style>
+</head>
+<body>
+  <main>
+    <nav class="nav">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <article class="card">
+<div>
+<h1>Car Wallet — Privacy Policy</h1>
+<p class="meta">Last updated: 29 December 2026</p>
+</div>
+<div>
+<section>
+<h2>1. Overview</h2>
+<p>This Privacy Policy explains how Car Wallet handles information. The operator is <strong>Andrii Ihnatkin, an individual operating under the AviLab brand</strong> (“we”, “us”). AviLab is a brand name, not a corporation or separate legal entity. Contact: <a href="mailto:avi.apps.labs@gmail.com">avi.apps.labs@gmail.com</a>.</p>
+<p>Car Wallet is a personal vehicle log for fuel, service, expenses, documents, and related records. Guest use does not require an account. Cloud sync and some backups are optional.</p>
+</section>
+<section>
+<h2>2. Data We Collect &amp; Technical Processing</h2>
+<div>
+<div class="box">
+<h3>Data you provide</h3>
+<ul>
+<li>Vehicle details (make, model, year, mileage)</li>
+<li>Fuel logs, maintenance, and service records</li>
+<li>Financial transactions (expenses, income, categories)</li>
+<li>Tire information and custom maintenance schedules</li>
+</ul>
+<p>These records and settings are stored on the device. You can export a backup from the app. Depending on your app version, that is a ZIP backup (records, receipt photos, and PDFs), a JSON backup, or a CSV file. If your version of the app has Home Screen and Lock Screen widgets and you add them, they read a small summary kept on the device.</p>
+</div>
+<div class="box">
+<h3>Photos, receipts, and documents</h3>
+<ul>
+<li><strong>Receipt image files:</strong> When you attach a receipt or similar photo, the image is compressed on your device and stored locally in an on-device photo database (<strong>IndexedDB</strong>). Receipt image files stay in that local database unless Google Drive backup is on or you export a backup that includes them.</li>
+<li><strong>Legacy vehicle document images:</strong> Some older vehicle document images may still be stored as data URLs on the vehicle record. If you are signed in, those document fields can sync through Cloud Firestore with the rest of the vehicle record.</li>
+<li><strong>Google Drive Backup (Optional, Google sign-in only):</strong> If you sign in with Google and allow Drive access, backup of receipt and document photos turns on automatically. The app uses the Drive scope that only lets it manage files <em>it created</em>, not the rest of your Drive: <code>https://www.googleapis.com/auth/drive.file</code>. Backups go into a Car Wallet folder in your own Google account. Backups are organised per vehicle: receipts under <code>Car Wallet/Receipts/[Vehicle name · plate]/[year]/[month]/[category]/</code>, and document scans under <code>Car Wallet/Documents/[Vehicle name · plate]/[Insurance|License|Ownership]/</code>. Existing files uploaded before this layout remain in their original folders. Apple-only sign-in does not include Drive backup.</li>
+</ul>
+</div>
+<div class="box">
+<h3>Account Data (Signed-in users only)</h3>
+<p>If you sign in with Apple or Google, we receive:</p>
+<ul>
+<li>Name and email address provided by the authentication provider</li>
+<li>Firebase Authentication unique user ID</li>
+<li>AI Scan usage information stored in Firestore to apply scan limits</li>
+</ul>
+<p>Signed-in textual data (vehicles, transactions, service, tires, and related records) syncs through Firebase Authentication and Cloud Firestore (Google Cloud).</p>
+</div>
+<div class="box">
+<h3>AI Scan (optional)</h3>
+<p>If you use AI Scan, the image is sent over HTTPS to the Car Wallet Cloud Function for document processing. The request can include the MIME type, the image data encoded as base64, an optional authentication token, and an optional scan identifier. The function also derives the client’s IP address. Guest requests are associated using a hash of that IP address. The function passes the image to <strong>Google Gemini</strong> for processing so text can be read from a receipt or document. Extracted fields come back to the device for you to check. This is an optional, credit-based feature. Do not scan documents you are not allowed to process.</p>
+<p>This policy does not state how long the Cloud Function, Google, or Gemini keep a request, image, log, or backup. Provider retention is governed by those providers and is not described here as zero.</p>
+</div>
+<div class="box">
+<h3>Location and Maps</h3>
+<p>Location while using the app may be used to open a map of nearby gas stations, washes, parking, or service. The operator does not run a location-tracking backend for Car Wallet. Opening an external Maps application may pass location coordinates to that application in the Maps link. Nearby map shortcuts open Google Maps or the web Maps page. Use of those maps is under Google’s terms.</p>
+</div>
+</div>
+</section>
+<section>
+<h2>3. How We Use Your Data</h2>
+<ul>
+<li>To display and manage your vehicle and financial data in the app</li>
+<li>To sync signed-in records, and any legacy vehicle document images stored as data URLs, through Cloud Firestore</li>
+<li>To apply AI Scan credit limits and the local 30-day trial or Lifetime entitlement state recorded by the app</li>
+<li>To show local reminders for document renewals and maintenance. Those reminders are handled on the device</li>
+</ul>
+</section>
+<section>
+<h2>4. Data Storage and Cloud Infrastructure</h2>
+<ul>
+<li><strong>Guest use:</strong> Vehicle logs, costs, and configurations are saved in local storage (<code>localStorage</code> and <code>IndexedDB</code>) on the device. Guest use does not require an account. Guest data can still leave the device if you use a feature that sends it, including AI Scan or an external Maps link.</li>
+<li><strong>Signed-in use:</strong> Vehicle profiles and textual transaction histories sync through Firebase Cloud Firestore. Receipt image files stay in the local photo database unless Google Drive backup is on or you export a backup that includes them. Legacy vehicle document images stored as data URLs may sync with the vehicle record. We do not operate a separate media host for Car Wallet receipt files.</li>
+</ul>
+</section>
+<section>
+<h2>5. Third-Party Services</h2>
+<p>These providers may process data because a feature you use needs them. They have their own terms and policies:</p>
+<div>
+<div class="box">
+<p><strong>Firebase (Google LLC)</strong></p>
+<p>User authentication and cloud synchronization</p>
+<a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy ↗</a></div>
+<div class="box">
+<p><strong>Google Gemini</strong></p>
+<p>AI Scan document processing</p>
+<a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">Gemini API terms ↗</a></div>
+<div class="box">
+<p><strong>Google Drive API</strong></p>
+<p>Optional photo backup in your Google account</p>
+<a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy ↗</a></div>
+<div class="box">
+<p><strong>Vercel Inc.</strong></p>
+<p>Product site and web app hosting</p>
+<a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">Privacy Policy ↗</a></div>
+<div class="box">
+<p><strong>GitHub, Inc.</strong></p>
+<p>Hosting of these public legal and support pages</p>
+<a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement" target="_blank" rel="noopener noreferrer">Privacy Statement ↗</a></div>
+</div>
+</section>
+<section>
+<h2>6. Cookies, storage, and analytics</h2>
+<p>Car Wallet uses browser storage (<code>localStorage</code> and <code>IndexedDB</code>) to keep session state, language settings, and the active vehicle dashboard. We do not use tracking cookies for cross-site behavioral targeting.</p>
+<p>This product policy does not describe crash reporting or feature-engagement analytics as a Car Wallet practice. We do not sell vehicle logs, receipts, or financial entries.</p>
+<p>These legal and support pages are static and are hosted on GitHub Pages. We did not add analytics or tracking scripts to them. GitHub may keep server logs, such as the IP address and the page requested, under its own privacy statement.</p>
+</section>
+<section>
+<h2>7. Advertising and Third-Party Data Sharing</h2>
+<p>Car Wallet is ad-free. We do not sell, rent, or share your personal information, vehicle history, financial data, or receipts with third-party advertising networks, data brokers, or marketing companies.</p>
+</section>
+<section>
+<h2>Purchases and the trial</h2>
+<p>Car Wallet includes a 30-day trial. The trial is a local or application entitlement period recorded by the app. It is not an Apple StoreKit purchase and not an App Store introductory offer. On iOS, paid features are separate StoreKit products: a Lifetime unlock, additional vehicle slots, and AI Scan credit packs. Whether a product is offered, and its price, depends on the App Store listing for your region. Car Wallet has no subscription. We do not receive your card number. Restore Purchases is in Profile → Settings.</p>
+</section>
+<section id="account-deletion">
+<h2>8. Data Retention &amp; Account Deletion</h2>
+<p><strong>How to delete a signed-in account in the app:</strong> open <strong>Profile</strong> (bottom navigation) → scroll to <strong>Account</strong> → tap <strong>Delete Account</strong> → type DELETE to confirm.</p>
+<ul>
+<li><strong>Guest:</strong> Profile → Settings → clear all data. That clears local log data on the device. It does not necessarily delete every receipt image in the on-device photo database.</li>
+<li><strong>Signed-in:</strong> Delete Account removes the Firebase authentication account, the user records the app stores for that account in Firestore, and local app data on that device, including the local receipt photo database. Certain system-level AI Scan deduplication records may remain. This page does not claim that every Firestore document is removed.</li>
+<li><strong>Google Drive backup:</strong> Deleting a Car Wallet account does not delete files in your Google Drive. You can remove those folders in Google Drive. Account deletion also does not by itself erase provider backups, logs, or replicas.</li>
+<li><strong>AI Scan:</strong> This page does not promise that an AI Scan image, request, or provider log is deleted when you delete an account. Certain system-level deduplication records may remain.</li>
+<li><strong>Purchases:</strong> Deleting a Car Wallet account or app data does not cancel or refund a purchase. Refunds for App Store purchases are handled by Apple.</li>
+<li><strong>Email:</strong> You can email <a href="mailto:avi.apps.labs@gmail.com">avi.apps.labs@gmail.com</a> about cloud records we control. This page does not promise that those records will be removed within a stated number of days.</li>
+</ul>
+</section>
+<section>
+<h2>9. Children&#x27;s Privacy</h2>
+<p>Car Wallet is not directed at children under 13. We do not knowingly collect personal information from children under 13 on servers controlled by the operator. If you believe we have information from a child under 13, email us and we will delete what we control. Car Wallet’s terms treat use by a person who is generally under 16 as requiring a parent or guardian’s permission. That is a product rule, not a claim that Car Wallet is a children’s app.</p>
+</section>
+<section>
+<h2>10. International transfers and privacy rights</h2>
+<p>The operator is based in Ontario, Canada. Firebase, Google APIs, Vercel, and GitHub may process data in the United States and other countries. If you turn on cloud sync, signed-in records may be stored there.</p>
+<p>If you are in the EU/EEA or the UK, the rights available to you depend on the law that applies to the information we hold. International access does not by itself mean that GDPR or UK GDPR applies to every user. Where an applicable law gives you a right, you may ask us about personal information we hold, subject to that law’s conditions and exceptions. This paragraph does not create a right that the applicable law does not provide, and it does not promise an unconditional right to export or erase all information. Some data lives only on your device or in Apple or Google accounts we cannot reach. To ask about a right, email <a href="mailto:avi.apps.labs@gmail.com">avi.apps.labs@gmail.com</a>.</p>
+</section>
+<section>
+<h2>11. Changes to This Policy</h2>
+<p>We may update this Privacy Policy. The “Last updated” date will indicate the latest posted version. Continued use does not by itself make every update binding where the law requires a different form of notice.</p>
+</section>
+<section>
+<h2>12. Contact Us</h2>
+<p>For privacy questions, data requests, or support, contact Andrii Ihnatkin, an individual operating under the AviLab brand, at:</p>
+<a href="mailto:avi.apps.labs@gmail.com">avi.apps.labs@gmail.com</a></section>
+</div>
+
+<p class="foot">© 2026 Car Wallet. All rights reserved.</p>
+    </article>
+  </main>
+</body>
+</html>
