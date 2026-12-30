@@ -69,7 +69,7 @@
     <article class="card">
 <div>
 <h1>Car Wallet — Privacy Policy</h1>
-<p class="meta">Last updated: 29 December 2026</p>
+<p class="meta">Last updated: 30 December 2026</p>
 </div>
 <div>
 <section>
@@ -93,9 +93,10 @@
 <div class="box">
 <h3>Photos, receipts, and documents</h3>
 <ul>
-<li><strong>Receipt image files:</strong> When you attach a receipt or similar photo, the image is compressed on your device and stored locally in an on-device photo database (<strong>IndexedDB</strong>). Receipt image files stay in that local database unless Google Drive backup is on or you export a backup that includes them.</li>
+<li><strong>Receipt image files:</strong> When you attach a receipt or similar photo, the image is compressed on your device and stored locally in an on-device photo database (<strong>IndexedDB</strong>). Receipt image files stay in that local database unless Google Drive backup is on, a copy is made in your own cloud as described on this page, or you export a backup that includes them.</li>
 <li><strong>Legacy vehicle document images:</strong> Some older vehicle document images may still be stored as data URLs on the vehicle record. If you are signed in, those document fields can sync through Cloud Firestore with the rest of the vehicle record.</li>
 <li><strong>Google Drive Backup (Optional, Google sign-in only):</strong> If you sign in with Google and allow Drive access, backup of receipt and document photos turns on automatically. The app uses the Drive scope that only lets it manage files <em>it created</em>, not the rest of your Drive: <code>https://www.googleapis.com/auth/drive.file</code>. Backups go into a Car Wallet folder in your own Google account. Backups are organised per vehicle: receipts under <code>Car Wallet/Receipts/[Vehicle name · plate]/[year]/[month]/[category]/</code>, and document scans under <code>Car Wallet/Documents/[Vehicle name · plate]/[Insurance|License|Ownership]/</code>. Existing files uploaded before this layout remain in their original folders. Apple-only sign-in does not include Drive backup.</li>
+<li><strong>Copy in your own cloud (signed-in users, iPhone and iPad app):</strong> The app automatically copies your account records and your receipt and document photos into storage that belongs to you, about once a day. If you sign in with Apple, the copy goes to the app’s private database in your iCloud. If you sign in with Google and allow access, it goes to a hidden app folder in your Google Drive, using the scope <code>https://www.googleapis.com/auth/drive.appdata</code>. If your account has both sign-in methods, iCloud is used. The copy uses your iCloud or Google Drive storage. The app can use the photos in it to restore them on another device where you sign in to the same account. Cloud Firestore remains the main copy of your records.</li>
 </ul>
 </div>
 <div class="box">
@@ -111,6 +112,9 @@
 <div class="box">
 <h3>AI Scan (optional)</h3>
 <p>If you use AI Scan, the image is sent over HTTPS to the Car Wallet Cloud Function for document processing. The request can include the MIME type, the image data encoded as base64, an optional authentication token, and an optional scan identifier. The function also derives the client’s IP address. Guest requests are associated using a hash of that IP address. The function passes the image to <strong>Google Gemini</strong> for processing so text can be read from a receipt or document. Extracted fields come back to the device for you to check. This is an optional, credit-based feature. Do not scan documents you are not allowed to process.</p>
+<p>From app version 1.0.14, the app asks for your permission before the first photo is sent to Google, and you can turn this off in the app menu.</p>
+<p>AI Scan uses the unpaid service of the Gemini API. Under Google’s terms for that service, Google may use the images sent and the results returned to provide, improve, and develop its products and machine learning technologies, and human reviewers may read them. Do not scan documents that contain sensitive, confidential, or personal information.</p>
+<p>From app version 1.0.14, AI Scan is not offered in the European Economic Area, Switzerland, the United Kingdom, or countries where the Gemini API is not available. The app decides this from the App Store country or, if that is not known, the region set on the device, and sends that country with a scan request. Scans bought earlier stay on the account.</p>
 <p>This policy does not state how long the Cloud Function, Google, or Gemini keep a request, image, log, or backup. Provider retention is governed by those providers and is not described here as zero.</p>
 </div>
 <div class="box">
@@ -132,7 +136,7 @@
 <h2>4. Data Storage and Cloud Infrastructure</h2>
 <ul>
 <li><strong>Guest use:</strong> Vehicle logs, costs, and configurations are saved in local storage (<code>localStorage</code> and <code>IndexedDB</code>) on the device. Guest use does not require an account. Guest data can still leave the device if you use a feature that sends it, including AI Scan or an external Maps link.</li>
-<li><strong>Signed-in use:</strong> Vehicle profiles and textual transaction histories sync through Firebase Cloud Firestore. Receipt image files stay in the local photo database unless Google Drive backup is on or you export a backup that includes them. Legacy vehicle document images stored as data URLs may sync with the vehicle record. We do not operate a separate media host for Car Wallet receipt files.</li>
+<li><strong>Signed-in use:</strong> Vehicle profiles and textual transaction histories sync through Firebase Cloud Firestore. Receipt image files stay in the local photo database unless Google Drive backup is on, a copy is made in your own cloud as described on this page, or you export a backup that includes them. Legacy vehicle document images stored as data URLs may sync with the vehicle record. We do not operate a separate media host for Car Wallet receipt files.</li>
 </ul>
 </section>
 <section>
@@ -149,8 +153,12 @@
 <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noopener noreferrer">Gemini API terms ↗</a></div>
 <div class="box">
 <p><strong>Google Drive API</strong></p>
-<p>Optional photo backup in your Google account</p>
+<p>Optional photo backup and a copy of your account data in your Google account</p>
 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy ↗</a></div>
+<div class="box">
+<p><strong>Apple iCloud</strong></p>
+<p>A copy of your account data in your own iCloud, if you sign in with Apple</p>
+<a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy ↗</a></div>
 <div class="box">
 <p><strong>Vercel Inc.</strong></p>
 <p>Product site and web app hosting</p>
@@ -173,15 +181,17 @@
 </section>
 <section>
 <h2>Purchases and the trial</h2>
-<p>Car Wallet includes a 30-day trial. The trial is a local or application entitlement period recorded by the app. It is not an Apple StoreKit purchase and not an App Store introductory offer. On iOS, paid features are separate StoreKit products: a Lifetime unlock, additional vehicle slots, and AI Scan credit packs. Whether a product is offered, and its price, depends on the App Store listing for your region. Car Wallet has no subscription. We do not receive your card number. Restore Purchases is in Profile → Settings.</p>
+<p>Car Wallet includes a 30-day trial. The trial is a local or application entitlement period recorded by the app. It is not an Apple StoreKit purchase and not an App Store introductory offer. On iOS, paid features are separate StoreKit products: a Lifetime unlock, additional vehicle slots, and AI Scan credit packs. Whether a product is offered, and its price, depends on the App Store listing for your region. Car Wallet has no subscription. We do not receive your card number. Restore Purchases is in the store window, which you open from your profile.</p>
 </section>
 <section id="account-deletion">
 <h2>8. Data Retention &amp; Account Deletion</h2>
-<p><strong>How to delete a signed-in account in the app:</strong> open <strong>Profile</strong> (bottom navigation) → scroll to <strong>Account</strong> → tap <strong>Delete Account</strong> → type DELETE to confirm.</p>
+<p><strong>How to delete a signed-in account in the app:</strong> open your profile (the avatar, top left) → <strong>Account</strong> → tap <strong>Delete Account</strong> → type DELETE to confirm.</p>
 <ul>
 <li><strong>Guest:</strong> Profile → Settings → clear all data. That clears local log data on the device. It does not necessarily delete every receipt image in the on-device photo database.</li>
 <li><strong>Signed-in:</strong> Delete Account removes the Firebase authentication account, the user records the app stores for that account in Firestore, and local app data on that device, including the local receipt photo database. Certain system-level AI Scan deduplication records may remain. This page does not claim that every Firestore document is removed.</li>
-<li><strong>Google Drive backup:</strong> Deleting a Car Wallet account does not delete files in your Google Drive. You can remove those folders in Google Drive. Account deletion also does not by itself erase provider backups, logs, or replicas.</li>
+<li><strong>Trial date:</strong> After you clear all data or delete your account, the app keeps one date on the device: the day its 30-day trial began, so that the trial is given once. It is not linked to your name, email, or account, and it is removed when you delete the app.</li>
+<li><strong>Google Drive backup:</strong> Deleting a Car Wallet account does not delete the backup files in the visible Car Wallet folder in your Google Drive. You can remove those folders in Google Drive. Account deletion also does not by itself erase provider backups, logs, or replicas.</li>
+<li><strong>Copy in your own cloud:</strong> When you delete your account in the iPhone or iPad app, the app also tries to delete the copy it made in your iCloud or in the hidden Google Drive folder. If that storage cannot be reached at that moment, the copy may remain there.</li>
 <li><strong>AI Scan:</strong> This page does not promise that an AI Scan image, request, or provider log is deleted when you delete an account. Certain system-level deduplication records may remain.</li>
 <li><strong>Purchases:</strong> Deleting a Car Wallet account or app data does not cancel or refund a purchase. Refunds for App Store purchases are handled by Apple.</li>
 <li><strong>Email:</strong> You can email <a href="mailto:avi.apps.labs@gmail.com">avi.apps.labs@gmail.com</a> about cloud records we control. This page does not promise that those records will be removed within a stated number of days.</li>
